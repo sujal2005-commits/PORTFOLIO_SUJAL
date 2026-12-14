@@ -1,133 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sujal Yadav | Developer, Data Science Student, Anchor</title>
+<meta name="claude:search" content="Personal portfolio website of Sujal Yadav, a B.Tech IT and IIT Madras Data Science student who writes Python, builds web projects and anchors events in Hindi and English. Visitors read about his projects, skills, education and goals, open his GitHub and live mini project, download his resume and contact him by phone or email. Indigo and marigold colour scheme.">
 <meta name="description" content="Portfolio of Sujal Yadav: B.Tech IT and IIT Madras Data Science student, Python developer and event anchor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"></div>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#18203F; --muted:#525B7A; --line:#D9DEEB;
+  --indigo:#1F2A6B; --gold:#F2A900; --on-indigo:#F4F6FA; --code:#18203F; --code-ink:#E7EAF7;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1328; --surface:#161C3A; --ink:#EEF0FA; --muted:#A3AACB; --line:#2A3262;
+    --indigo:#0A0F24; --gold:#F5B52E; --on-indigo:#EEF0FA; --code:#0A0F24; --code-ink:#E7EAF7;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1328; --surface:#161C3A; --ink:#EEF0FA; --muted:#A3AACB; --line:#2A3262;
+  --indigo:#0A0F24; --gold:#F5B52E; --on-indigo:#EEF0FA; --code:#0A0F24; --code-ink:#E7EAF7;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.65 "Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{font:800 1.1rem "Sora",sans-serif;text-decoration:none}
+nav{display:flex;gap:1.1rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+section{padding:4.5rem 0 1rem}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:1.4rem}
+h3{font-size:1.1rem;margin-bottom:.35rem}
+p{margin:0 0 1rem;max-width:68ch}
 
-<header class="nav">
-  <a class="brand" href="#top">Sujal Yadav</a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  <nav>
-    <a href="#about">About</a><a href="#anchoring">Anchoring</a><a href="#work">Work</a>
-    <a href="#skills">Skills</a><a href="#education">Education</a><a href="#goal">Goal</a>
-    <a class="cta-s" href="#contact">Contact</a>
-  </nav>
+/* hero */
+.hero{padding-top:3.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.hello{font:700 clamp(2.4rem,7vw,4.4rem) "Sora",sans-serif;color:var(--gold);line-height:1;margin:0 0 .6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:1.1rem}
+.lead{font-size:1.2rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#18203F}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+.social{display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;padding:0;margin:0}
+.social a{color:var(--muted);text-underline-offset:4px}
+.portrait{aspect-ratio:4/5;border-radius:28px 28px 120px 28px;background:var(--indigo);color:var(--on-indigo);display:grid;place-items:center;font:800 clamp(4rem,12vw,7rem) "Sora",sans-serif;position:relative;overflow:hidden}
+.portrait::after{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--gold);right:-12%;bottom:-10%;opacity:.9;z-index:0}
+.portrait span{position:relative;z-index:1}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;list-style:none;padding:0}
+.tags li{border:1px solid var(--line);background:var(--surface);padding:.25rem .8rem;border-radius:999px;font-weight:500;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+pre{margin:0;background:var(--code);color:var(--code-ink);padding:1.4rem;border-radius:16px;overflow-x:auto;font:500 .95rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-left:6px solid var(--gold)}
+
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+.card p{color:var(--muted);margin:0 0 .6rem}
+.card .links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.8rem}
+.card .links a{font-weight:700;color:var(--indigo);text-underline-offset:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card .links a{color:var(--gold)}}
+:root[data-theme="dark"] .card .links a{color:var(--gold)}
+.feature{border-left:6px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.chips span{font-size:.9rem;background:var(--bg);border:1px solid var(--line);padding:.1rem .6rem;border-radius:6px}
+
+/* skills */
+.skills ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35rem}
+.skills li::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);margin-right:.6rem}
+
+/* education */
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:1.5rem}
+.timeline li{padding-left:1.5rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-9px;top:.5rem;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.timeline p{margin:0;color:var(--muted)}
+
+/* goal */
+blockquote{margin:0;padding:2rem;background:var(--indigo);color:var(--on-indigo);border-radius:20px;font:500 clamp(1.15rem,2.6vw,1.5rem)/1.5 "Sora",sans-serif}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.4rem}
+.contact a,.contact button{display:block;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;text-decoration:none;font:inherit;color:inherit;cursor:pointer;width:100%}
+.contact a:hover,.contact button:hover{border-color:var(--gold)}
+.contact small{display:block;color:var(--muted);font-size:.9rem}
+.contact b{font-weight:700;word-break:break-word}
+footer{padding:3rem 0 2.5rem;color:var(--muted)}
+.hint{min-height:1.4em;color:var(--muted);margin:.6rem 0 0}
+
+@media (max-width:760px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .portrait{max-width:260px;order:-1}
+  section{padding-top:3.2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Sujal Yadav</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#anchoring">Anchoring</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#goal">Goal</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<main id="top">
+<main>
 <section class="hero">
-  <div class="hero-text">
-    <p class="hello"><span lang="hi">नमस्कार,</span> I’m</p>
-    <h1>Sujal Yadav</h1>
-    <p class="role"><span id="typed"></span><i class="caret"></i></p>
-    <p class="lede">B.Tech IT student at AKTU Lucknow and BS Data Science student at IIT Madras. I write Python, build for the web, and host events in Hindi and English.</p>
-    <div class="actions">
-      <a class="btn primary" href="assets/Sujal_Yadav_Resume.pdf" download>Download resume</a>
-      <a class="btn" href="#contact">Get in touch</a>
+  <div class="wrap">
+    <div>
+      <p class="hello">नमस्कार, I’m</p>
+      <h1>Sujal Yadav</h1>
+      <p class="lead">B.Tech IT student at AKTU Lucknow and BS Data Science student at IIT Madras. I write Python, build for the web, and host events in Hindi and English.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://portfoliosujal-five.vercel.app/assets/Sujal_Yadav_Resume.pdf" rel="noopener">Download resume</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <ul class="social">
+        <li><a href="mailto:sujalav09@gmail.com">Gmail</a></li>
+        <li><a href="https://github.com/sujal2005-commits" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sujal69" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/maisujal_69" rel="noopener">Instagram</a></li>
+        <li><a href="tel:+918957349754">Call</a></li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>HTML / CSS / JS</li><li>Anchoring</li><li>Data Science</li></ul>
     </div>
-    <ul class="socials">
-      <li><a href="mailto:sujalav09@gmail.com">Gmail</a></li>
-      <li><a href="https://www.linkedin.com/in/sujal69" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/maisujal_69" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-  </div>
-  <div class="hero-photo">
-    <div class="ring"><img src="assets/sujal.png" alt="Portrait of Sujal Yadav" width="116" height="150"></div>
-    <span class="chip c1">Python</span><span class="chip c2">HTML / CSS / JS</span><span class="chip c3">Anchoring</span><span class="chip c4">Data Science</span>
+    <div class="portrait" role="img" aria-label="Initials SY"><span>SY</span></div>
   </div>
 </section>
 
-<section id="about" class="sec reveal">
-  <h2>About</h2>
-  <div class="two">
-    <p>I’m from Azamgarh and study Information Technology at AKTU Lucknow while completing a BS in Data Science at IIT Madras. I like turning problems into small working tools, and I work with Python, HTML, CSS, JavaScript and C. Outside class I coordinate the Anchoring Club and volunteer at campus tech events.</p>
-    <pre class="code card" aria-label="Profile summary as code"><code><b class="k">class</b> <b class="f">Sujal</b>:
-    role   = <s>"Developer in progress"</s>
-    study  = [<s>"B.Tech IT"</s>, <s>"BS Data Science"</s>]
-    code   = [<s>"Python"</s>, <s>"HTML"</s>, <s>"C"</s>]
-    voice  = <s>"Anchor, Hindi + English"</s>
-    goal   = <s>"Build useful software"</s></code></pre>
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <p>I’m from Azamgarh and study Information Technology at AKTU Lucknow while completing a BS in Data Science at IIT Madras. I like turning problems into small working tools, and I work with Python, HTML, CSS, JavaScript and C. Outside class I coordinate the Anchoring Club and volunteer at campus tech events.</p>
+<pre>class Sujal:
+    role   = "Developer in progress"
+    study  = ["B.Tech IT", "BS Data Science"]
+    code   = ["Python", "HTML", "C"]
+    voice  = "Anchor, Hindi + English"
+    goal   = "Build useful software"</pre>
+    </div>
   </div>
 </section>
 
-<section id="anchoring" class="sec reveal">
-  <h2>Anchoring and communication</h2>
-  <p class="lead">On stage I keep the programme moving and the audience with me. Off stage I bring the same clarity to teamwork and technical explanations.</p>
-  <div class="grid">
-    <article class="card tilt"><h3>Stage presence</h3><p>Speaking with confidence and energy to a live audience.</p></article>
-    <article class="card tilt"><h3>Hindi and English hosting</h3><p>Switching language to suit the crowd, so everyone follows.</p></article>
-    <article class="card tilt"><h3>Flow and timing</h3><p>Linking speakers and segments so events stay on schedule.</p></article>
-    <article class="card tilt"><h3>Calm under change</h3><p>Handling last-minute changes without losing the room.</p></article>
-    <article class="card tilt"><h3>Clear, patient communication</h3><p>Explaining technical ideas in plain words, and listening first.</p></article>
-    <article class="card tilt"><h3>Team coordination</h3><p>Coordinator of the Anchoring Club; volunteer for AITD events and GDGC on-campus management.</p></article>
+<section id="anchoring">
+  <div class="wrap">
+    <h2>Anchoring and communication</h2>
+    <p>On stage I keep the programme moving and the audience with me. Off stage I bring the same clarity to teamwork and technical explanations.</p>
+    <div class="grid">
+      <div class="card"><h3>Stage presence</h3><p>Speaking with confidence and energy to a live audience.</p></div>
+      <div class="card"><h3>Hindi and English hosting</h3><p>Switching language to suit the crowd, so everyone follows.</p></div>
+      <div class="card"><h3>Flow and timing</h3><p>Linking speakers and segments so events stay on schedule.</p></div>
+      <div class="card"><h3>Calm under change</h3><p>Handling last-minute changes without losing the room.</p></div>
+      <div class="card"><h3>Clear, patient communication</h3><p>Explaining technical ideas in plain words, and listening first.</p></div>
+      <div class="card"><h3>Team coordination</h3><p>Coordinator of the Anchoring Club; volunteer for AITD events and GDGC on-campus management.</p></div>
+    </div>
   </div>
 </section>
 
-<section id="work" class="sec reveal">
-  <h2>Projects and activity</h2>
-  <div class="grid g3">
-    <article class="card tilt"><h3>Swiggy clone</h3><p>A mini project in the hotel and food management domain, built with HTML, CSS and JavaScript.</p><p class="tags">HTML · CSS · JS</p></article>
-    <article class="card tilt"><h3>Smart India Hackathon</h3><p>Shortlisted from my college in the internal hackathon rounds for SIH 2025 and SIH 2026.</p><p class="tags">Teamwork · Problem solving</p></article>
-    <article class="card tilt"><h3>Campus community</h3><p>Anchoring Club coordinator, AITD events volunteer and GDGC on-campus management volunteer.</p><p class="tags">Leadership · Events</p></article>
+<section id="work">
+  <div class="wrap">
+    <h2>Projects and activity</h2>
+    <div class="grid">
+      <div class="card feature">
+        <h3>Swiggy clone</h3>
+        <p>A mini project in the hotel and food management domain, built with HTML, CSS and JavaScript.</p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        <div class="links">
+          <a href="https://mini-project-ecru-gamma.vercel.app/" rel="noopener">View live project</a>
+          <a href="https://github.com/sujal2005-commits" rel="noopener">See code on GitHub</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Smart India Hackathon</h3>
+        <p>Shortlisted from my college in the internal hackathon rounds for SIH 2025 and SIH 2026.</p>
+        <div class="chips"><span>Teamwork</span><span>Problem solving</span></div>
+      </div>
+      <div class="card">
+        <h3>Campus community</h3>
+        <p>Anchoring Club coordinator, AITD events volunteer and GDGC on-campus management volunteer.</p>
+        <div class="chips"><span>Leadership</span><span>Events</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="skills" class="sec reveal">
-  <h2>Skills</h2>
-  <div class="grid g3">
-    <div class="card"><h3>Code</h3><ul class="pills"><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>C</li></ul></div>
-    <div class="card"><h3>Data</h3><ul class="pills"><li>Excel</li><li>Analytical problem solving</li><li>Data Science (IIT Madras)</li></ul></div>
-    <div class="card"><h3>People</h3><ul class="pills"><li>Anchoring</li><li>Hindi</li><li>English</li><li>Teamwork</li><li>Multitasking</li></ul></div>
+<section id="skills" class="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Code</h3><ul><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>C</li></ul></div>
+      <div class="card"><h3>Data</h3><ul><li>Excel</li><li>Analytical problem solving</li><li>Data Science (IIT Madras)</li></ul></div>
+      <div class="card"><h3>People</h3><ul><li>Anchoring</li><li>Hindi</li><li>English</li><li>Teamwork</li><li>Multitasking</li></ul></div>
+    </div>
   </div>
 </section>
 
-<section id="education" class="sec reveal">
-  <h2>Education</h2>
-  <ol class="timeline">
-    <li><h3>BS in Data Science</h3><p>Indian Institute of Technology Madras</p></li>
-    <li><h3>B.Tech in Information Technology</h3><p>AKTU Lucknow, expected April 2029</p></li>
-    <li><h3>Intermediate Certificate, 2024</h3><p>Ashrafia Content School, Azamgarh. <b class="count" data-to="78.8" data-dec="1">78.8</b>%, top 5% of class</p></li>
-    <li><h3>High School Diploma, 2022</h3><p>Ashrafia Content School, Azamgarh. <b class="count" data-to="91.02" data-dec="2">91.02</b>%, top 1% of class</p></li>
-  </ol>
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li><h3>BS in Data Science</h3><p>Indian Institute of Technology Madras</p></li>
+      <li><h3>B.Tech in Information Technology</h3><p>AKTU Lucknow, expected April 2029</p></li>
+      <li><h3>Intermediate Certificate, 2024</h3><p>Ashrafia Content School, Azamgarh. <strong>78.8%</strong>, top 5% of class</p></li>
+      <li><h3>High School Diploma, 2022</h3><p>Ashrafia Content School, Azamgarh. <strong>91.02%</strong>, top 1% of class</p></li>
+    </ol>
+  </div>
 </section>
 
-<section id="goal" class="sec reveal">
-  <h2>My goal as a developer</h2>
-  <blockquote class="goal">I want to grow into a developer who combines web development with data skills, building software that is useful, clear to use and dependable. My degrees, hackathons and projects are the route there.</blockquote>
+<section id="goal">
+  <div class="wrap">
+    <h2>My goal as a developer</h2>
+    <blockquote>I want to grow into a developer who combines web development with data skills, building software that is useful, clear to use and dependable. My degrees, hackathons and projects are the route there.</blockquote>
+  </div>
 </section>
 
-<section id="resume" class="sec reveal">
-  <h2>Resume</h2>
-  <div class="card row">
+<section id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
     <p>Education, skills and activities in one page.</p>
-    <div class="actions"><a class="btn primary" href="assets/Sujal_Yadav_Resume.pdf" download>Download PDF</a><a class="btn" href="assets/Sujal_Yadav_Resume.pdf" target="_blank" rel="noopener">View online</a></div>
+    <div class="btns">
+      <a class="btn primary" href="https://portfoliosujal-five.vercel.app/assets/Sujal_Yadav_Resume.pdf" rel="noopener">Download PDF</a>
+      <a class="btn" href="https://portfoliosujal-five.vercel.app/assets/Sujal_Yadav_Resume.pdf" target="_blank" rel="noopener">View online</a>
+    </div>
   </div>
 </section>
 
-<section id="contact" class="sec reveal">
-  <h2>Contact</h2>
-  <p class="lead">Open to projects, internships and event hosting. Azamgarh, India.</p>
-  <div class="actions">
-    <a class="btn primary" href="mailto:sujalav09@gmail.com">sujalav09@gmail.com</a>
-    <button class="btn" id="copy" type="button">Copy email</button>
-    <a class="btn" href="https://www.linkedin.com/in/sujal69" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://www.instagram.com/maisujal_69" target="_blank" rel="noopener">Instagram</a>
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Open to projects, internships and event hosting. Azamgarh, India.</p>
+    <div class="contact">
+      <a href="tel:+918957349754"><small>Mobile</small><b>8957349754</b></a>
+      <a href="mailto:sujalav09@gmail.com"><small>Email</small><b>sujalav09@gmail.com</b></a>
+      <button type="button" id="copy"><small>Copy email</small><b>Copy to clipboard</b></button>
+      <a href="https://github.com/sujal2005-commits" rel="noopener"><small>GitHub</small><b>sujal2005-commits</b></a>
+      <a href="https://mini-project-ecru-gamma.vercel.app/" rel="noopener"><small>Mini project</small><b>Swiggy clone, live</b></a>
+      <a href="https://www.linkedin.com/in/sujal69" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/sujal69</b></a>
+      <a href="https://www.instagram.com/maisujal_69" rel="noopener"><small>Instagram</small><b>@maisujal_69</b></a>
+    </div>
+    <p class="hint" id="hint" role="status"></p>
   </div>
 </section>
 </main>
 
-<footer class="foot">© <span id="yr"></span> Sujal Yadav</footer>
-<script src="script.js"></script>
+<footer><div class="wrap">© Sujal Yadav</div></footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var hint = document.getElementById('hint');
+  var email = 'sujalav09@gmail.com';
+  try {
+    navigator.clipboard.writeText(email).then(function () {
+      hint.textContent = 'Email copied.';
+    }, function () {
+      hint.textContent = 'Could not copy. Email: ' + email;
+    });
+  } catch (e) {
+    hint.textContent = 'Could not copy. Email: ' + email;
+  }
+});
+</script>
 </body>
 </html>
